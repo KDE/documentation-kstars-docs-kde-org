@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: documentation-kstars-docs-kde-org\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-20 02:35+0000\n"
-"PO-Revision-Date: 2026-10-01 19:19+0200\n"
+"PO-Revision-Date: 2026-12-10 15:04+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca@valencia\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:3
 msgid "Task Queue System"
@@ -36,7 +36,7 @@ msgid ""
 "equipment through INDI. It is accessible from Ekos Scheduler."
 msgstr ""
 "El sistema «Cua de tasques» és un marc de treball d'automatització modern i "
-"flexible que substituïx els scripts d'inici i de tancament tradicionals amb "
+"flexible que substituïx els scripts d'inici i de tancament tradicionals per "
 "un sistema d'execució de tasques configurable i basat en plantilles. "
 "Proporciona una interfície visual per a construir seqüències d'operacions "
 "automatitzades que poden controlar l'equip del vostre observatori a través "
@@ -327,7 +327,7 @@ msgid ""
 "actions."
 msgstr ""
 "Posa en pausa l'execució durant una duració especificada. Útil per a "
-"permetre que l'equip es posicione, limitar la velocitat de les operacions o "
+"permetre que l'equip s'estabilitze, limitar la velocitat de les operacions o "
 "afegir un espaiat basat en el temps entre les accions."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:88
@@ -355,8 +355,8 @@ msgid ""
 msgstr ""
 "Executa un script o un programa extern. Permet la integració de la lògica "
 "personalitzada o d'operacions no compatibles directament amb les propietats "
-"d'INDI. L'acció supervisa el codi d'eixida de l'script i captura stdout i "
-"stderr per al registre."
+"d'INDI. L'acció supervisa el codi d'eixida de l'script i captura «stdout» i "
+"«stderr» per al registre."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:94
 msgid "Action Configuration"
@@ -426,35 +426,30 @@ msgstr "El sistema proporciona dues col·leccions:"
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:113
-#, fuzzy
-#| msgid ""
-#| "**Observatory Startup**: Unparks dome, unparks mount, and opens dust cap "
-#| "(if applicable)"
 msgid ""
 "**Observatory Startup**: Unparks dome, opens dome shutter, unparks mount, "
 "and opens dust cap"
 msgstr ""
-"**Inici de l'observatori**: desaparca la cúpula, desaparca la muntura i obri "
-"la tapa per la pols (si és aplicable)."
+"**Inici de l'observatori**: desaparca la cúpula, obri l'obturador de la "
+"cúpula, desaparca la muntura i obri la tapa contra la pols."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:114
-#, fuzzy
-#| msgid ""
-#| "**Observatory Shutdown**: Parks mount, parks dome, and closes dust cap "
-#| "(if applicable)"
 msgid ""
 "**Observatory Shutdown**: Closes dust cap, parks mount, closes dome shutter, "
 "and parks dome"
 msgstr ""
-"**Tancament de l'observatori**: aparca la muntura, aparca la cúpula i tanca "
-"la tapa per la pols (si és aplicable)."
+"**Tancament de l'observatori**: tanca la tapa contra la pols, aparca la "
+"muntura, tanca l'obturador de la cúpula i aparca la cúpula."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:116
 msgid ""
 "Tasks for equipment you do not have are skipped. For example, the shutter "
 "tasks are skipped for a dome without a shutter, such as a roll-off roof."
 msgstr ""
+"Les tasques de l'equip que no tingueu s'ometran. Per exemple, les tasques de "
+"l'obturador s'ometran en el cas d'una cúpula sense obturador, com ara un "
+"sostre lliscant."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:119
 msgid ""
@@ -488,8 +483,8 @@ msgstr ""
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:128
 msgid ""
 "For example: - A \"Park Mount\" template requires the Telescope interface - "
-"A \"Set Cooling\" template requires the CCD interface - A \"Set Dome Azimuth"
-"\" template requires the Dome interface"
+"A \"Set Cooling\" template requires the CCD interface - A \"Set Dome "
+"Azimuth\" template requires the Dome interface"
 msgstr ""
 "Per exemple: – Una plantilla «Aparca la muntura» requerix la interfície "
 "«Telescopi» – Una plantilla «Establix el refredament» requerix la interfície "
@@ -513,6 +508,14 @@ msgid ""
 "the operation fails, for example a shutter that does not close, the task's "
 "failure action applies as usual."
 msgstr ""
+"Algunes plantilles també necessiten una funcionalitat opcional que no tenen "
+"tots els dispositius d'este tipus. Per exemple, les plantilles «Obri "
+"l'obturador» i «Tanca l'obturador» necessiten una cúpula amb obturador. Quan "
+"la cua arriba fins a una tasca d'este tipus i el dispositiu connectat no té "
+"esta característica, la tasca es marca com a **OMESA** i la cua continua. Si "
+"el dispositiu té la funcionalitat però l'operació falla (per exemple, un "
+"obturador que no es tanca), s'aplica l'acció per fallada de la tasca com de "
+"costum."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:141
 msgid "Getting Started"
@@ -630,15 +633,13 @@ msgstr "**Càmera**: refredament, escalfament."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:172
-#, fuzzy
-#| msgid "**Dome**: Park, unpark"
 msgid "**Dome**: Park, unpark, open shutter, close shutter"
-msgstr "**Cúpula**: aparca, desaparca."
+msgstr "**Cúpula**: aparca, desaparca, obri l'obturador, tanca l'obturador."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:173
 msgid "**Dust Cap**: Park, unpark"
-msgstr "**Tapa per la pols**: aparca, desaparca."
+msgstr "**Tapa contra la pols**: aparca, desaparca."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:175
@@ -1000,12 +1001,16 @@ msgstr ""
 msgid "**ABORTED** (Red): Task manually stopped"
 msgstr "**INTERROMPUDA** (en roig): una tasca que s'ha parat manualment."
 
+# skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:282
 msgid ""
 "**SKIPPED** (Gray): Task skipped due to conditions, for example no matching "
 "device, or a device without the required capability (such as a dome without "
 "a shutter)"
 msgstr ""
+"**OMESA** (en gris): tasca omesa a causa de les condicions, per exemple, que "
+"no hi haja cap dispositiu coincident o que un dispositiu no tinga la "
+"funcionalitat requerida (com ara una cúpula sense obturador)."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:285
 msgid "**Action Status:**"
@@ -1464,17 +1469,13 @@ msgstr ""
 "cúpula)."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:422
-#, fuzzy
-#| msgid "**Unpark Dome** (if applicable)"
 msgid "**Open Dome Shutter** (if applicable)"
-msgstr "**Desaparcar la cúpula** (si és aplicable)"
+msgstr "**Obri l'obturador de la cúpula** (si és aplicable)"
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:424
-#, fuzzy
-#| msgid "Template: \"Dome - Unpark\""
 msgid "Template: \"Dome - Open Shutter\""
-msgstr "Plantilla: «Cúpula – Desaparca»."
+msgstr "Plantilla: «Cúpula – Obri l'obturador»."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:426
@@ -1485,17 +1486,16 @@ msgstr "Temps d'espera: 120 segons."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:427
-#, fuzzy
-#| msgid "Failure Action: ABORT_QUEUE (cannot proceed without dome access)"
 msgid "Failure Action: ABORT_QUEUE (cannot image with the shutter closed)"
 msgstr ""
-"Acció de fallada: «ABORT_QUEUE» (no es pot continuar sense accés a la "
-"cúpula)."
+"Acció de fallada: «ABORT_QUEUE» (no es poden obtindre imatges amb "
+"l'obturador tancat)."
 
+# skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:428
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:506
 msgid "Skipped automatically if the dome has no shutter"
-msgstr ""
+msgstr "S'omet automàticament si la cúpula no té obturador."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:430
 msgid "**Unpark Mount**"
@@ -1577,8 +1577,8 @@ msgstr "Temps d'espera: 600 segons (10 minuts per a refredar)."
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:452
 msgid "Failure Action: CONTINUE (can image without optimal cooling)"
 msgstr ""
-"Acció de fallada: «CONTINUE» (pot fer l'obtenció d'imatges sense un "
-"refredament òptim)."
+"Acció de fallada: «CONTINUE» (es poden obtindre imatges sense un refredament "
+"òptim)."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:454
 msgid "**Wait for Temperature Stabilization**"
@@ -1666,7 +1666,7 @@ msgstr "**Esperar l'escalfament de la càmera**"
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:487
 msgid "Template: \"Camera - Wait for Ambient Temperature\""
-msgstr "Plantilla: «Càmera – Espera per a la temperatura ambient»."
+msgstr "Plantilla: «Càmera – Espera de la temperatura ambient»."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:488
@@ -1690,17 +1690,13 @@ msgid "Failure Action: ABORT_QUEUE (critical for safety)"
 msgstr "Acció de fallada: «ABORT_QUEUE» (crítica per a la seguretat)."
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:500
-#, fuzzy
-#| msgid "**Park Dome** (if applicable)"
 msgid "**Close Dome Shutter** (if applicable)"
-msgstr "**Aparcar la cúpula** (si és aplicable)"
+msgstr "**Tanca l'obturador de la cúpula** (si és aplicable)"
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:502
-#, fuzzy
-#| msgid "Template: \"Dome - Park\""
 msgid "Template: \"Dome - Close Shutter\""
-msgstr "Plantilla: «Cúpula – Aparca»."
+msgstr "Plantilla: «Cúpula – Tanca l'obturador»."
 
 # skip-rule: punctuation-period-no
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:505
@@ -2005,12 +2001,8 @@ msgstr ".. image:: /images/task-queue-customize-parameters.png"
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:613
 msgid "Task Queue Running"
-msgstr "Execució de la cua de tasques"
+msgstr "Executeu la cua de tasques"
 
 #: ../../user_manual/ekos-scheduler-taskqueue.rst:613
 msgid ".. image:: /images/task-queue-running.png"
 msgstr ".. image:: /images/task-queue-running.png"
-
-# skip-rule: punctuation-period-no
-#~ msgid "**SKIPPED** (Gray): Task skipped due to conditions"
-#~ msgstr "**OMESA** (en gris): la tasca ha sigut omesa per les condicions."
